@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turbo Moto Racer – Play Free Online</title>
+  <meta name="description" content="Play Turbo Moto Racer online for free. Race on busy highways, dodge traffic, and unlock powerful bikes. No download needed."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary:  #2563eb;
+      --accent:   #0ea5e9;
+      --light-bg: #f0f6ff;
+      --white:    #ffffff;
+      --surface:  #f8faff;
+      --border:   #dde8f7;
+      --text:     #1e293b;
+      --muted:    #64748b;
+      --heading:  #0f172a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(37,99,235,0.07);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--heading);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+    .logo span { color: var(--primary); }
+    .header-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1.5px solid var(--primary);
+      border-radius: 6px;
+      transition: background .18s, color .18s;
+    }
+    .header-link:hover { background: var(--primary); color: #fff; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      max-width: 1100px;
+      margin: 14px auto 0;
+      padding: 0 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .breadcrumb span { margin: 0 5px; }
+
+    /* LAYOUT */
+    .page {
+      max-width: 1100px;
+      margin: 18px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 24px;
+    }
+
+    /* GAME TITLE */
+    .game-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .game-title-row h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      color: var(--heading);
+      line-height: 1.1;
+    }
+    .badge {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    /* IFRAME */
+    .game-frame-wrap {
+      width: 100%;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 24px rgba(37,99,235,0.09);
+    }
+    .frame-top-bar {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      height: 4px;
+    }
+    .game-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: none;
+    }
+
+    /* BUTTONS */
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 20px;
+      border-radius: 7px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: filter .18s, transform .15s;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: var(--white); border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* SECTIONS */
+    .info-section { margin-top: 26px; }
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--heading);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* INFO CARD */
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      line-height: 1.8;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .info-card a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .info-card a:hover { text-decoration: underline; }
+    .info-card p + p { margin-top: 10px; }
+
+    /* BULLET LIST */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bullet-list li {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 16px 11px 42px;
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 17px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .bullet-list li strong { color: var(--heading); }
+
+    /* CONTROLS TABLE */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ctrl-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .key {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid #c7d9f0;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* SIDEBAR */
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(37,99,235,0.05);
+    }
+    .sidebar-card-head {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      padding: 10px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+    .sidebar-card-body { padding: 16px; }
+
+    /* GAME INFO LIST */
+    .game-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.83rem;
+    }
+    .game-info-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--surface);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .game-info-list li span:first-child { color: var(--muted); }
+    .game-info-list li span:last-child { font-weight: 600; color: var(--heading); }
+
+    /* TIPS */
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+    .tips-list li {
+      padding: 9px 12px 9px 30px;
+      background: var(--surface);
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      position: relative;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .tips-list li::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 15px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 22px 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .page { grid-template-columns: 1fr; }
+      .game-frame-wrap iframe { height: 380px; }
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .game-frame-wrap iframe { height: 300px; }
+      .game-title-row h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://littlegames.io/" target="_blank" ><span>Turbo</span> Moto Racer</a>
+  </div>
+</header>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="game-title-row">
+      <h1>Turbo Moto Racer</h1>
+      <span class="badge">Free</span>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="info-section" style="margin-top:0;margin-bottom:20px;">
+      <div class="info-card">
+        <p>
+          <strong>Turbo Moto Racer</strong> is a fast-paced motorcycle highway game you can play for free at
+          <a href="https://littlegames.io/" target="_blank" >LittleGames</a>. Hop on your superbike
+          and race through lanes packed with traffic — the faster you go, the higher your score.
+        </p>
+        <p>
+          Built in HTML5, it runs entirely in your browser with no downloads or installs needed. The game works on
+          both desktop and mobile, so you can race from anywhere.
+        </p>
+        <p>
+          Collect coins as you ride to unlock faster, more powerful bikes. Every near-miss with a vehicle earns you
+          bonus coins — so the bolder you ride, the bigger your rewards.
+        </p>
+      </div>
+    </div>
+
+    <!-- IFRAME -->
+    <div class="game-frame-wrap">
+      <div class="frame-top-bar"></div>
+      <iframe
+        src="https://littlegames.io/iframes/turbo-moto-racer"
+        title="Turbo Moto Racer"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="action-row">
+      <button class="btn btn-outline" onclick="document.querySelector('iframe').requestFullscreen()">Fullscreen</button>
+    </div>
+
+    <!-- HOW TO PLAY -->
+    <div class="info-section">
+      <div class="section-title">How to Play</div>
+
+      <ul class="bullet-list">
+        <li><strong>Pick your bike</strong> — start with the default model and unlock faster bikes using coins you collect on the road.</li>
+        <li><strong>Race the highway</strong> — the road is packed with cars, trucks, and buses. Stay alert and dodge everything in your path.</li>
+        <li><strong>Steer left and right</strong> — switch lanes using arrow keys on desktop or by swiping on mobile.</li>
+        <li><strong>Grab coins</strong> — coins appear on the road; collect them to upgrade your garage with better bikes.</li>
+        <li><strong>Use nitro wisely</strong> — activate a speed boost to get through tight clusters of traffic safely.</li>
+        <li><strong>Go for distance</strong> — survive as long as possible and beat your personal high score every run.</li>
+      </ul>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="info-section">
+      <div class="section-title">Controls</div>
+      <div class="controls-grid">
+        <div class="ctrl-item"><span class="key">Up / W</span> Accelerate</div>
+        <div class="ctrl-item"><span class="key">Down / S</span> Brake</div>
+        <div class="ctrl-item"><span class="key">Left / A</span> Move Left</div>
+        <div class="ctrl-item"><span class="key">Right / D</span> Move Right</div>
+        <div class="ctrl-item"><span class="key">Space</span> Nitro Boost</div>
+        <div class="ctrl-item"><span class="key">Swipe</span> Mobile Steer</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside>
+
+    <!-- GAME INFO -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-head">Game Info</div>
+      <div class="sidebar-card-body">
+        <ul class="game-info-list">
+          <li><span>Price</span><span>Free</span></li>
+          <li><span>Genre</span><span>Racing / Bike</span></li>
+          <li><span>Graphics</span><span>3D HTML5</span></li>
+          <li><span>Mode</span><span>Single Player</span></li>
+          <li><span>Platform</span><span>Web + Mobile</span></li>
+          <li><span>Download</span><span>Not needed</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRO TIPS -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-head">Pro Tips</div>
+      <div class="sidebar-card-body">
+        <ul class="tips-list">
+          <li>Ride in the center lane — it gives you the most room to dodge left or right.</li>
+          <li>Near-miss cars without hitting them to fill your nitro bar faster.</li>
+          <li>Save your nitro boost for heavy traffic clusters, not open road.</li>
+          <li>Upgrade your bike as soon as you have enough coins — speed matters.</li>
+          <li>Watch trucks carefully — they are wide and can block two lanes at once.</li>
+          <li>Don't brake too hard mid-traffic; keep a steady pace and steer around.</li>
+        </ul>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    © 2026 Turbo Moto Racer 
+  </div>
+</footer>
+
+</body>
+</html>
